@@ -45,6 +45,13 @@ programs can send the same
 [Program Status Protocol](https://www.superlogical.com/rex/docs/build/program-status) reports
 (OSC 7501) as the line above.
 
+To see every state at once, run the script that made the picture above. It opens a "Dots demo"
+session with six fake agents:
+
+```sh
+sh "$(tern plugin dir)/tern-sidebar/docs/fake-agents.sh"
+```
+
 ## Colors
 
 The four colors are CSS variables on `#sidebar`. To change them, set them in a
@@ -76,10 +83,11 @@ Two small files, no settings and no stored state.
 
 ## Limits
 
-- The dots depend on Tern's own markup (`.tn-dk-c`, `data-st`, `data-pane`), which is not a
-  stable API. A Tern update can break them: 0.9.40 stopped marking finished panes, and the green
-  dot was gone until the plugin changed. If a dot is missing after an update, please
-  [open an issue](https://github.com/s4ff0x/tern-sidebar/issues) with `tern --version`.
+- The dots depend on Tern's markup (`.tn-dk-c`, `data-st`, `data-pane`). Tern's plugin guide
+  lists these selectors, but they have changed: 0.9.40 stopped setting `data-st='done'`, and the
+  green dot was gone until the plugin changed. If a dot is missing after a Tern update, run the
+  script above and please [open an issue](https://github.com/s4ff0x/tern-sidebar/issues) with
+  `tern --version`.
 - Side tabs only. The horizontal tab bar keeps Tern's icons and badges.
 - The program icons in the side tabs are hidden: the dot uses their place.
 - A split tab shows one dot for all of its panes.
