@@ -1,0 +1,7 @@
+schema = 1
+id = "tern-sidebar"
+name = "Tern Sidebar"
+version = "1.0.0"
+description = "Vertical tabs show a status dot instead of the program icon: blue working, amber waiting, red failed, green finished until you look"
+styles = ["sidebar.css"]
+window = "window.luau"

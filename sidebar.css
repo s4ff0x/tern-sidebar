@@ -1,0 +1,45 @@
+/* Dot colors. Override them in your CSS theme, which loads after plugin sheets. */
+#sidebar {
+  --sidebar-dot-working: #3b9eff;
+  --sidebar-dot-waiting: #f5a524;
+  --sidebar-dot-failed: #f04438;
+  --sidebar-dot-done: #22c55e;
+}
+
+/* The dot takes the place of the program icon: hide Tern's tile (svg), its
+   working gloss (::before) and its status badge (::after). */
+#sidebar .nav-row .tn-dk-c > svg,
+#sidebar .nav-row .tn-dk-c::before,
+#sidebar .nav-row .tn-dk-c::after {
+  display: none;
+}
+
+/* Every pane of a tab has its own dot and all of them sit at the same spot, so
+   a split tab shows one dot. An idle pane's dot is transparent. */
+#sidebar .nav-row .tn-dk-c {
+  /* Near the slot's right edge, close to the label. */
+  left: calc(100% - 8px);
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+
+/* Tern's states, as it sets them in data-st. A bell counts as "needs you". */
+#sidebar .nav-row .tn-dk-c[data-st='working'] {
+  background: var(--sidebar-dot-working);
+}
+#sidebar .nav-row .tn-dk-c[data-st='waiting'],
+#sidebar .nav-row .tn-dk-c[data-st='bell'] {
+  background: var(--sidebar-dot-waiting);
+}
+#sidebar .nav-row .tn-dk-c[data-st='failed'] {
+  background: var(--sidebar-dot-failed);
+}
+
+/* The green "finished" dot has no rule here: Tern marks no element for it.
+   window.luau adds a rule per pane while its finish is unseen. */
